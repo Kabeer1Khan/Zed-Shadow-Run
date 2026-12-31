@@ -1,5 +1,5 @@
 import * as Phaser from "phaser";
-import { H, SPEED } from "./config.js";
+import { H, SPEED, W } from "./config.js";
 
 export default {
   buildWorld() {
@@ -35,10 +35,10 @@ export default {
       cam.setZoom(cam.zoom + (target - cam.zoom) * Math.min(1, delta * 0.006));
       const z = cam.zoom;
       const fix = (o, x, y) =>
-        o.setPosition(480 + (x - 480) / z, H / 2 + (y - H / 2) / z).setScale(1 / z);
+        o.setPosition(W / 2 + (x - W / 2) / z, H / 2 + (y - H / 2) / z).setScale(1 / z);
       fix(this.scoreText, 20, 20);
-      fix(this.overText, 480, 160);
-      vig.setScale(1 / z);
+      fix(this.overText, W / 2, 160);
+      vig.setPosition(W / 2, H / 2).setScale(W / 960 / z, 1 / z);
 
       const run = this.state === "dead" || this.state === "finish" ? 0 : 1;
       if (ground) ground.tilePositionX += (delta * SPEED * run) / 250;

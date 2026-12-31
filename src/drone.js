@@ -1,9 +1,10 @@
+import { OFF } from "./config.js";
 import * as Phaser from "phaser";
 
 export default {
   drone() {
     if (this.bot) return;
-    const d = this.add.image(1060, 240, "drone").setDepth(3);
+    const d = this.add.image(1060 + OFF, 240, "drone").setDepth(3);
     d.setScale(175 / d.width);
     const W = d.displayWidth, Hd = d.displayHeight;
     const rotors = [[-0.32, -0.26, 0.27], [-0.07, -0.45, 0.4], [0.32, -0.06, 0.34]]
@@ -46,7 +47,7 @@ export default {
           nextShot += Phaser.Math.Between(1200, 1700);
         }
       }
-      if (shots >= 3 && d.x > 1080) { this.removeDrone(); this.next = 900; }
+      if (shots >= 3 && d.x > 1080 + OFF) { this.removeDrone(); this.next = 900; }
     };
 
     this.events.on("update", run);
@@ -89,7 +90,7 @@ export default {
         this.tweens.add({ targets: trail, alpha: 0, scaleY: 0.2, duration: 140,
           onComplete: () => trail.destroy() });
       }
-      if (b.x < -60 || b.y > 458) b.destroy();
+      if (b.x < -60 - OFF || b.y > 458) b.destroy();
     };
     this.events.on("update", move);
     b.once("destroy", () => { this.events.off("update", move); core.destroy(); });

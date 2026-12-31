@@ -1,5 +1,5 @@
 import * as Phaser from "phaser";
-import { H, SPEED } from "./config.js";
+import { H, SPEED, OFF } from "./config.js";
 import { shapeTex } from "./textures.js";
 
 export default {
@@ -37,7 +37,7 @@ export default {
       }
       g.fillStyle(0x0c0f10).fillRoundedRect(0, 68, 200, 12, 5);
     });
-    const s = this.things.create(x, 462, "sp" + n).setOrigin(0.5, 1).setScale(scale * 2);
+    const s = this.things.create(x + OFF, 462, "sp" + n).setOrigin(0.5, 1).setScale(scale * 2);
     s.body.setSize(170, 55).setOffset(15, 20);
     s.setVelocityX(-SPEED);
     return s;
@@ -61,7 +61,7 @@ export default {
       if (kind === "pipe") g.fillStyle(0x7d8b8e).fillRect(10, top + 7, w - 20, 5);
       g.fillStyle(0xff3030).fillRect(6, tall - 6, w - 12, 4);
     });
-    const s = this.things.create(1080, bottom, key).setOrigin(0.5, 1).setDepth(1);
+    const s = this.things.create(1080 + OFF, bottom, key).setOrigin(0.5, 1).setDepth(1);
     s.body.setSize(w, h).setOffset(0, tall - h);
     s.setVelocityX(-SPEED);
   },

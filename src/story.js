@@ -1,4 +1,4 @@
-import { H } from "./config.js";
+import { H, W } from "./config.js";
 
 // image "assets/story/s1.jpg" waghera. na ho to assets se scene banta hai
 const SCENES = [
@@ -24,7 +24,7 @@ function playVideo(scene, done, hidden) {
 
 export function drawStory(scene, done) {
   let index = 0, shown = [], typing = null, video = false;
-  scene.add.rectangle(480, H / 2, 960, H, 0x000000).setInteractive();
+  scene.add.rectangle(480, H / 2, W, H, 0x000000).setInteractive();
   const mid = H * 0.43;
   const line = scene.add.text(480, H * 0.86, "", { fontFamily: "Arial", fontSize: "24px",
     color: "#eef6f8", align: "center", wordWrap: { width: 820 } }).setOrigin(0.5).setDepth(5);

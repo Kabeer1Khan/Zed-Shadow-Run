@@ -1,6 +1,7 @@
+import { setupDevice } from "./device.js";
 import * as Phaser from "phaser";
 import { loadAll, buildTextures } from "./textures.js";
-import { H } from "./config.js";
+import { H, W, OFF } from "./config.js";
 import player from "./player.js";
 import obstacles from "./obstacles.js";
 import drone from "./drone.js";
@@ -20,7 +21,7 @@ class Game extends Phaser.Scene {
 
   create() {
     buildTextures(this);
-    this.cameras.main.setScroll(0, 540 - H);
+    this.cameras.main.setScroll(-OFF, 540 - H);
     this.buildWorld();
     this.buildPlayer();
     this.things = this.physics.add.group({ allowGravity: false });
@@ -98,13 +99,14 @@ addGuards(Game);
 addLevel(Game);
 addMenu(Game);
 
-new Phaser.Game({
+const app = new Phaser.Game({
   type: Phaser.AUTO,
-  width: 960,
+  width: W,
   height: H,
   parent: "app",
   backgroundColor: "#8a959a",
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  physics: { default: "arcade", arcade: { gravity: { y: 1800 } } },
+  physics: { default: "arcade", arcade: { gravity: { y: 1800 }, fixedStep: false } },
   scene: Game,
 });
+setupDevice(app);

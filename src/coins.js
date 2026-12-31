@@ -1,5 +1,5 @@
 import * as Phaser from "phaser";
-import { SPEED } from "./config.js";
+import { SPEED, OFF } from "./config.js";
 
 const LEVEL = { goldEvery: 6, goldGap: 55 }; // level 2+ mein mushkil barhana
 
@@ -25,7 +25,7 @@ export default {
 
   // coins do rukawaton ke beech mein aate hain
   updateCoins(delta) {
-    this.coins.getChildren().slice().forEach((c) => { if (c.x < -50) c.destroy(); });
+    this.coins.getChildren().slice().forEach((c) => { if (c.x < -50 - OFF) c.destroy(); });
     if (this.coinWait === null) return;
     this.coinWait -= delta;
     if (this.coinWait > 0) return;
@@ -36,7 +36,7 @@ export default {
       [420, 420, 420, 420, 420],
       [360, 290, 260, 290, 360],
     ]);
-    heights.forEach((y, i) => this.addCoin("silver", 980 + i * 48, y, 44));
+    heights.forEach((y, i) => this.addCoin("silver", 980 + i * 48 + OFF, y, 44));
   },
 
   addCoin(key, x, y, size) {
@@ -50,7 +50,7 @@ export default {
   // gold: ooncha coin, neeche do kaante
   goldTrap() {
     const x = 1280;
-    this.addCoin("gold", x, 150, 62);
+    this.addCoin("gold", x + OFF, 150, 62);
     this.spike(x - LEVEL.goldGap, 0.18);
     this.spike(x + LEVEL.goldGap, 0.2);
     this.next += 1100; // utarne ki jaga

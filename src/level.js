@@ -1,4 +1,4 @@
-import { H, SPEED } from "./config.js";
+import { H, SPEED, OFF } from "./config.js";
 import { loadSave, writeSave } from "./progress.js";
 
 export const LEVEL_END = 350;
@@ -27,7 +27,7 @@ export function addLevel(Game) {
 
     if (!this.door && this.score >= LEVEL_END - 45) {
       this.removeDrone();
-      this.buildDoor(STOP_X + SPEED * 3.5);
+      this.buildDoor(STOP_X + SPEED * 3.5 + OFF);
     }
     if (!this.door) return;
     this.next = Infinity;

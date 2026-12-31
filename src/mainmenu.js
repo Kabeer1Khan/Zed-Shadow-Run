@@ -1,4 +1,4 @@
-import { H } from "./config.js";
+import { H, W } from "./config.js";
 
 const TEAL = 0x7fe9f2, RED = 0xff4d4d, PANEL = 0x16232b;
 
@@ -24,7 +24,7 @@ export function card(scene, w, h) {
 
 function popup(scene, title, body) {
   const box = scene.add.container(480, H / 2).setDepth(20);
-  const shade = scene.add.rectangle(0, 0, 960, H, 0x000000, 0.7).setInteractive();
+  const shade = scene.add.rectangle(0, 0, W, H, 0x000000, 0.7).setInteractive();
   box.add([shade, card(scene, 420, 220), text(scene, 0, -70, title, 32, "#7fe9f2"),
     text(scene, 0, 5, body, 22).setAlign("center"), text(scene, 0, 82, "Tap to close", 16, "#8aa0a8")]);
   shade.on("pointerdown", () => box.destroy());
@@ -38,10 +38,10 @@ export function toggleMute(scene) {
 }
 
 export function backdrop(scene, alpha) {
-  scene.add.rectangle(480, H / 2, 960, H, 0x0a1218, alpha).setInteractive();
+  scene.add.rectangle(480, H / 2, W, H, 0x0a1218, alpha).setInteractive();
   const ground = H * 0.88;
-  scene.add.rectangle(480, (ground + H) / 2, 960, H - ground, 0x0b1014);
-  scene.add.rectangle(480, ground, 960, 3, 0x6d8088);
+  scene.add.rectangle(480, (ground + H) / 2, W, H - ground, 0x0b1014);
+  scene.add.rectangle(480, ground, W, 3, 0x6d8088);
 
   // udte angaare
   for (let i = 0; i < 28; i++) {

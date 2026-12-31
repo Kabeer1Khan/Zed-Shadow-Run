@@ -1,5 +1,5 @@
 import * as Phaser from "phaser";
-import { H } from "./config.js";
+import { H, OFF } from "./config.js";
 import { drawMenu, drawPause } from "./mainmenu.js";
 import { drawStory } from "./story.js";
 import { drawComplete, drawMap, textButton } from "./screens.js";
@@ -10,6 +10,7 @@ import { LEVEL_END } from "./level.js";
 class Overlay extends Phaser.Scene {
   create({ mode, result }) {
     const game = this.scene.get("default");
+    this.cameras.main.setScroll(-OFF, 0);
     game.scoreText.setVisible(mode === "hud");
     const show = (next) => this.scene.restart({ mode: next });
     const resume = () => { this.sound.resumeAll(); game.scene.resume(); show("hud"); };
